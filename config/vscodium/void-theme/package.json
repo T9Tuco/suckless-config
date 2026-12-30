@@ -1,0 +1,21 @@
+{
+  "name": "void-theme",
+  "displayName": "Void",
+  "publisher": "t9tuco",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Void",
+        "uiTheme": "vs-dark",
+        "path": "./themes/void-color-theme.json"
+      }
+    ]
+  }
+}
