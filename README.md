@@ -53,6 +53,7 @@ Running it again updates an existing install.
 | `st` | Simple terminal with scrollback (2000 lines) and transparency |
 | `slstatus` | Status bar: headset, VPN, CPU, RAM, disk, date, time |
 | `config/kitty` | Default terminal, same look as st |
+| [`config/vscodium`](config/vscodium/README.md) | Void theme for VSCodium (manual install) |
 | `config/fastfetch` | System info |
 | `config/dunst` | Notifications |
 | `config/picom` | Compositor |
