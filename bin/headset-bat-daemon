@@ -1,0 +1,11 @@
+#!/bin/sh
+# Writes the headset battery level for slstatus. Needs hyper-headset-git (AUR).
+command -v hyper_headset_cli >/dev/null 2>&1 || exit 0
+
+while true; do
+    val=$(timeout 10 hyper_headset_cli 2>/dev/null | grep 'Battery level' | grep -o '[0-9]*')
+    if [ -n "$val" ]; then
+        echo "$val" > /tmp/headset-bat
+    fi
+    sleep 60
+done

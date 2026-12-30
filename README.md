@@ -1,198 +1,112 @@
 # suckless-config
 
-My personal build of the suckless software suite. This includes dwm, dmenu, st and slstatus, all patched and configured to my liking.
+My personal Arch Linux desktop: dwm, dmenu, st and slstatus, patched and configured to my liking, plus everything around them. One command installs the whole setup.
 
-The configuration is intentionally minimal. No unnecessary bloat, no complex scripting. Everything is done directly in C header files as suckless intends.
+Configuration stays minimal and lives in C header files, as suckless intends.
 
----
+## Install
+
+On a fresh Arch Linux, logged in as your normal user with `sudo` rights:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/T9Tuco/suckless-config/main/install.sh)
+```
+
+Then run `startx` from a TTY.
+
+The script
+
+1. installs all packages (this includes a full system upgrade),
+2. clones the repo to `~/suckless`,
+3. builds and installs dwm, dmenu, st and slstatus,
+4. copies the configs into your home directory. Existing files that differ are backed up as `*.bak-<timestamp>`.
+
+Running it again updates an existing install.
+
+### After installing
+
+| What | How |
+|---|---|
+| Monitors | Add your `xrandr` line to `~/.xinitrc.local` |
+| Keyboard layout | German and Swiss console keymaps are carried over, otherwise add `setxkbmap <layout>` to `~/.xinitrc.local` |
+| Wallpaper | Save it as `~/Pictures/wallpaper.jpg` |
+| NVIDIA | Install the driver yourself |
+| Headset battery | Install `hyper-headset-git` (AUR), otherwise the bar shows `n/a` |
+| VPN status | Install `mullvad-vpn-daemon`, otherwise the bar shows `n/a` |
 
 ## Preview
 
-*Wine theme — st terminal running fastfetch, slstatus bar showing CPU, RAM, disk usage, date and time. Kenpachi Zaraki wallpaper (Bleach: TYBW).*
+*Wine theme: fastfetch in st, slstatus showing CPU, RAM, disk, date and time. Kenpachi Zaraki wallpaper (Bleach: TYBW).*
 
-![preview](preview.png)
+![Wine theme](preview.png)
 
-*Void theme — st terminal running fastfetch, slstatus bar showing headset battery, Mullvad VPN status, CPU, RAM, disk usage, date and time. Yoru wallpaper (Chainsaw Man manga).*
+*Void theme: fastfetch in st, slstatus with headset battery and Mullvad status. Yoru wallpaper (Chainsaw Man manga).*
 
-![fastfetch](fastfetch.png)
-
----
+![Void theme](fastfetch.png)
 
 ## What is included
 
-- **dwm** - Dynamic window manager. The core of the setup.
-- **dmenu** - Keyboard-driven application launcher.
-- **st** - Simple terminal emulator. Patched with scrollback support (2000 lines history).
-- **slstatus** - Lightweight status bar that feeds into the dwm bar.
+| Component | Purpose |
+|---|---|
+| `dwm` | Window manager with gaps and bar padding |
+| `dmenu` | Application launcher |
+| `st` | Simple terminal with scrollback (2000 lines) and transparency |
+| `slstatus` | Status bar: headset, VPN, CPU, RAM, disk, date, time |
+| `config/kitty` | Default terminal, same look as st |
+| `config/fastfetch` | System info |
+| `config/dunst` | Notifications |
+| `config/picom` | Compositor |
+| `config/sxhkd` | Volume keys with notification |
+| `bin/` | Status daemons feeding slstatus |
+| `xinitrc` | Session start |
+| `install.sh` | Installer |
 
----
+## Keybindings
 
-## Dependencies
+The modifier is `Alt` (Mod1).
 
-Install the required build dependencies with pacman:
+| Keys | Action |
+|---|---|
+| Alt + p | Open dmenu |
+| Alt + Shift + Return | Open terminal (kitty) |
+| Alt + j / k | Focus next / previous window |
+| Alt + h / l | Resize master area |
+| Alt + i / d | More / fewer windows in master area |
+| Alt + Return | Promote window to master |
+| Alt + t / f / m | Tiled / floating / monocle layout |
+| Alt + Shift + Space | Toggle floating for window |
+| Alt + b | Toggle bar |
+| Alt + 1-8 | Switch to tag |
+| Alt + Shift + 1-8 | Move window to tag |
+| Alt + , / . | Focus other monitor |
+| Alt + - / = | Decrease / increase gaps |
+| Alt + Shift + r | Screenshot (flameshot) |
+| Alt + Shift + c | Close window |
+| Alt + Shift + q | Quit dwm |
+| Volume keys | Raise, lower, mute |
 
-```bash
-sudo pacman -S base-devel libx11 libxft libxinerama
-```
-
-Install the font used in this config (JetBrainsMono Nerd Font):
-
-```bash
-sudo pacman -S ttf-jetbrains-mono-nerd
-```
-
----
-
-## How to use this config
-
-Clone the repository:
-
-```bash
-git clone https://github.com/T9Tuco/suckless-config.git
-cd suckless-config
-```
-
-Before building, open `dwm/config.h` and update the theme include path to match where you cloned the repo:
-
-```c
-#include "/your/path/to/suckless-config/dwm/Themes/wine.h"
-```
-
-Then build and install each component:
-
-```bash
-cd dwm && sudo make clean install && cd ..
-cd dmenu && sudo make clean install && cd ..
-cd st && sudo make clean install && cd ..
-cd slstatus && sudo make clean install && cd ..
-```
-
----
-
-## Starting dwm
-
-Add the following to your `~/.xinitrc`:
-
-```bash
-slstatus &
-exec dwm
-```
-
-Then start your session with:
-
-```bash
-startx
-```
-
-If you don't have `startx`, install it:
-
-```bash
-sudo pacman -S xorg-xinit
-```
-
----
+In st, the mouse wheel scrolls through the history. In kitty, use the wheel or Shift + PageUp / PageDown.
 
 ## Themes
 
-Color themes for dwm are stored in `dwm/Themes/`. To switch themes, change the include at the top of `dwm/config.h` and rebuild dwm.
+dwm themes live in `dwm/Themes/`, st themes in `st/Themes/`. The active theme is `void`.
 
-Available themes:
+dwm: `void`, `wine`, `gray`, `navy`, `nord`, `purple`, `red`, `sode_no_shirayuki`, `turquoise`, `white`
+st: `void`, `sode_no_shirayuki`, `ashes-dark`, `original`
 
-- `wine.h` - Weinrot and dark, currently active
-- `gray.h` - Minimal dark gray
-- `navy.h` - Dark navy blue
-- `nord.h` - Nord-inspired palette
-- `purple.h` - Deep purple tones
-- `red.h` - Bright red accents
-- `sode_no_shirayuki.h` - Cold white and blue tones
-- `turquoise.h` - Teal and dark
-- `void.h` - Deep black minimal
-- `white.h` - Light theme
-
-To switch, for example to navy:
+To switch, change the include in `dwm/config.h` or `st/config.h`:
 
 ```c
-// in dwm/config.h
 #include "Themes/navy.h"
 ```
 
-Then rebuild:
+and rebuild:
 
 ```bash
-cd dwm && sudo make clean install
+cd ~/suckless/dwm && make clean && make && sudo make install
 ```
-
----
-
-## dwm keybindings
-
-The default modifier key is `Alt` (Mod1).
-
-| Keybind | Action |
-|---|---|
-| Alt + p | Open dmenu |
-| Alt + Shift + Return | Open terminal (st) |
-| Alt + j / k | Focus next/previous window |
-| Alt + h / l | Resize master area |
-| Alt + Return | Promote window to master |
-| Alt + t | Tile layout |
-| Alt + f | Floating layout |
-| Alt + m | Monocle layout |
-| Alt + Shift + c | Close window |
-| Alt + Shift + q | Quit dwm |
-| Alt + Shift + R | Screenshot (flameshot) |
-| Alt + - / = | Decrease/increase gaps |
-| Alt + 1-8 | Switch to tag |
-
----
-
-## st keybindings
-
-| Keybind | Action |
-|---|---|
-| Shift + PageUp | Scroll up through history |
-| Shift + PageDown | Scroll down through history |
-| Shift + Scroll Up | Scroll up through history |
-| Shift + Scroll Down | Scroll down through history |
-
-History buffer holds 2000 lines.
-
----
-
-## slstatus
-
-The status bar shows:
-
-- CPU usage
-- RAM usage
-- Disk usage (used/total)
-- Date
-- Time
-
-Configured in `slstatus/config.h`. Rebuild and restart slstatus after changes.
-
----
-
-## Notifications
-
-Notifications are handled by dunst. Install it with:
-
-```bash
-sudo pacman -S dunst
-```
-
-The config is at `~/.config/dunst/dunstrc` and is styled to match the wine theme.
-
-Restart dunst after changes:
-
-```bash
-pkill dunst && dunst &
-```
-
----
 
 ## Notes
 
-- All config files in this repo are `config.h`, not `config.def.h`. The `config.def.h` files are the upstream defaults and are left for reference.
-- Patches applied to dwm are stored in `dwm/Patches/`.
-- Built and tested on Arch Linux.
+- Changes go into `config.h`. The `config.def.h` files are kept as reference.
+- Patches are stored in `dwm/Patches/` and `st/Patches/`.

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Writes the Mullvad relay name for slstatus. Needs the mullvad CLI.
+command -v mullvad >/dev/null 2>&1 || exit 0
+
+while true; do
+    status=$(mullvad status 2>/dev/null)
+    if echo "$status" | grep -q "Connected"; then
+        relay=$(echo "$status" | grep "Relay:" | awk '{print $2}')
+        echo "$relay" > /tmp/mullvad-status
+    else
+        echo "disconnected" > /tmp/mullvad-status
+    fi
+    sleep 5
+done

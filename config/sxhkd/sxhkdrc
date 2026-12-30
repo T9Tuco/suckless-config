@@ -1,0 +1,9 @@
+XF86AudioRaiseVolume
+    ~/.config/sxhkd/volume-notify.sh up
+
+XF86AudioLowerVolume
+    ~/.config/sxhkd/volume-notify.sh down
+
+XF86AudioMute
+    ~/.config/sxhkd/volume-notify.sh toggle
+

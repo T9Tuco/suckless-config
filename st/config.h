@@ -98,7 +98,7 @@ unsigned int tabspaces = 8;
 float alpha = 0.92;
 
 /* Theme — Sode no Shirayuki (Rukia Bankai) */
-#include "/home/TucoT9/suckless/st/Themes/void.h"
+#include "Themes/void.h"
 
 /*
  * Default shape of cursor

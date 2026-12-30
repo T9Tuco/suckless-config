@@ -1,0 +1,57 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+  "logo": {
+    "source": "arch",
+    "color": {
+      "1": "#333333",
+      "2": "#555555",
+      "3": "#888888",
+      "4": "#cccccc"
+    }
+  },
+
+  "modules": [
+
+    {
+      "type": "title",
+      "format": "{user-name}@{host-name}",
+      "color": {
+        "user-name": "#f0f0f0",
+        "at":        "#444444",
+        "host-name": "#888888"
+      }
+    },
+
+    { "type": "separator", "color": "#333333" },
+
+    { "type": "os",           "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "host",         "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "kernel",       "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "uptime",       "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "packages",     "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "shell",        "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "display",      "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "de",           "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "wm",           "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "wmtheme",      "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "theme",        "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "icons",        "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "font",         "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "cursor",       "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "terminal",     "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "terminalfont", "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "cpu",          "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "gpu",          "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "memory",       "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "swap",         "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "disk",         "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "localip",      "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "battery",      "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "poweradapter", "keyColor": "#888888", "valueColor": "#f0f0f0" },
+    { "type": "locale",       "keyColor": "#888888", "valueColor": "#f0f0f0" },
+
+    { "type": "break" },
+    { "type": "colors" }
+  ]
+}
